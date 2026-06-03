@@ -1,0 +1,1056 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SAJARI – Sahelian Journal of Agricultural Research and Innovation</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Lato:wght@300;400;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,300;0,8..60,600;1,8..60,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --forest: #1B3A2D;
+    --forest-mid: #2C5240;
+    --forest-light: #3D6B52;
+    --sage: #7A9B82;
+    --sage-light: #B2CABA;
+    --cream: #F5F0E8;
+    --sand: #EDE5D0;
+    --gold: #C8943A;
+    --gold-light: #E8B45A;
+    --gold-pale: #F7E8C8;
+    --white: #FDFAF5;
+    --text-dark: #1A1A16;
+    --text-mid: #3D3D35;
+    --text-muted: #6B6B5E;
+    --border: rgba(27,58,45,0.15);
+    --border-gold: rgba(200,148,58,0.3);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--white);
+    color: var(--text-dark);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── NAV ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: var(--forest);
+    display: flex; align-items: center; justify-content: space-between;
+    padding: 0 3rem;
+    height: 64px;
+    border-bottom: 2px solid var(--gold);
+  }
+
+  .nav-brand {
+    display: flex; align-items: center; gap: 12px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 36px; height: 36px;
+    background: var(--gold);
+    border-radius: 4px;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Playfair Display', serif;
+    font-weight: 700; font-size: 16px;
+    color: var(--forest);
+    letter-spacing: -0.5px;
+    flex-shrink: 0;
+  }
+
+  .nav-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 700;
+    color: #fff;
+    letter-spacing: 0.3px;
+  }
+
+  .nav-links {
+    display: flex; gap: 0; list-style: none;
+  }
+
+  .nav-links a {
+    display: block;
+    padding: 0 1.1rem;
+    height: 64px;
+    line-height: 64px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    border-bottom: 3px solid transparent;
+    margin-bottom: -2px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+
+  .nav-links a:hover {
+    color: var(--gold-light);
+    border-bottom-color: var(--gold);
+  }
+
+  .nav-cta {
+    background: var(--gold) !important;
+    color: var(--forest) !important;
+    border-radius: 4px;
+    padding: 0 1.2rem !important;
+    height: 36px !important;
+    line-height: 36px !important;
+    margin: auto 0;
+    border-bottom: none !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--gold-light) !important; }
+
+  /* ── HERO ── */
+  .hero {
+    min-height: 100vh;
+    background: var(--forest);
+    display: flex; flex-direction: column;
+    position: relative;
+    overflow: hidden;
+    padding-top: 64px;
+  }
+
+  .hero-pattern {
+    position: absolute; inset: 0;
+    background-image:
+      repeating-linear-gradient(0deg, transparent, transparent 60px, rgba(200,148,58,0.04) 60px, rgba(200,148,58,0.04) 61px),
+      repeating-linear-gradient(90deg, transparent, transparent 60px, rgba(200,148,58,0.04) 60px, rgba(200,148,58,0.04) 61px);
+    pointer-events: none;
+  }
+
+  .hero-arc {
+    position: absolute; bottom: -2px; left: 0; right: 0;
+    height: 120px;
+    background: var(--white);
+    clip-path: ellipse(60% 100% at 50% 100%);
+  }
+
+  .hero-inner {
+    flex: 1;
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 10rem;
+    position: relative; z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(200,148,58,0.15);
+    border: 1px solid rgba(200,148,58,0.4);
+    border-radius: 20px;
+    padding: 6px 16px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--gold-light);
+    margin-bottom: 2rem;
+    animation: fadeDown 0.8s ease both;
+  }
+
+  .hero-badge-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+    animation: pulse 2s ease infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.5; transform: scale(0.8); }
+  }
+
+  .hero-wordmark {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(72px, 14vw, 130px);
+    font-weight: 700;
+    color: #fff;
+    letter-spacing: -2px;
+    line-height: 1;
+    margin-bottom: 0.4rem;
+    animation: fadeDown 0.8s 0.1s ease both;
+  }
+
+  .hero-wordmark span { color: var(--gold); }
+
+  .hero-subtitle {
+    font-family: 'Source Serif 4', serif;
+    font-size: clamp(16px, 2.5vw, 22px);
+    font-weight: 300;
+    font-style: italic;
+    color: var(--sage-light);
+    letter-spacing: 0.5px;
+    margin-bottom: 2.5rem;
+    animation: fadeDown 0.8s 0.2s ease both;
+  }
+
+  .hero-meta {
+    display: flex; align-items: center; gap: 20px;
+    flex-wrap: wrap; justify-content: center;
+    margin-bottom: 3rem;
+    animation: fadeDown 0.8s 0.3s ease both;
+  }
+
+  .hero-meta-pill {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 4px;
+    padding: 5px 14px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    color: rgba(255,255,255,0.7);
+  }
+
+  .hero-actions {
+    display: flex; gap: 16px; flex-wrap: wrap; justify-content: center;
+    animation: fadeDown 0.8s 0.4s ease both;
+  }
+
+  .btn {
+    display: inline-flex; align-items: center; gap: 8px;
+    padding: 14px 28px;
+    border-radius: 4px;
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.8px;
+    text-transform: uppercase;
+    text-decoration: none;
+    cursor: pointer;
+    border: none;
+    transition: all 0.2s;
+  }
+
+  .btn-primary {
+    background: var(--gold);
+    color: var(--forest);
+  }
+  .btn-primary:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.35);
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.08); border-color: rgba(255,255,255,0.6); }
+
+  .btn-dark {
+    background: var(--forest);
+    color: #fff;
+  }
+  .btn-dark:hover { background: var(--forest-mid); }
+
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-16px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ── TRUST BAR ── */
+  .trust-bar {
+    background: var(--sand);
+    border-bottom: 1px solid var(--border-gold);
+    padding: 0.8rem 3rem;
+    display: flex; align-items: center; justify-content: center; gap: 2.5rem;
+    flex-wrap: wrap;
+  }
+
+  .trust-item {
+    display: flex; align-items: center; gap: 7px;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-mid);
+  }
+
+  .trust-dot {
+    width: 6px; height: 6px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ── SECTION LAYOUT ── */
+  section { padding: 6rem 0; }
+
+  .container {
+    max-width: 1140px;
+    margin: 0 auto;
+    padding: 0 2rem;
+  }
+
+  .section-label {
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 0.75rem;
+  }
+
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(28px, 4vw, 42px);
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1.15;
+    margin-bottom: 1rem;
+  }
+
+  .section-lead {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 580px;
+    line-height: 1.8;
+  }
+
+  /* ── ABOUT / STATS ── */
+  .about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 5rem;
+    align-items: center;
+  }
+
+  .stats-cluster {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+  }
+
+  .stat-card {
+    background: var(--cream);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .stat-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0;
+    height: 3px;
+    background: var(--gold);
+  }
+
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 38px;
+    font-weight: 700;
+    color: var(--forest);
+    line-height: 1;
+    margin-bottom: 4px;
+  }
+
+  .stat-label {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .stat-card.accent {
+    background: var(--forest);
+  }
+  .stat-card.accent .stat-number { color: var(--gold); }
+  .stat-card.accent .stat-label { color: var(--sage-light); }
+
+  /* ── SCOPE ── */
+  .scope-section { background: var(--cream); }
+
+  .scope-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .scope-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.75rem 1.5rem;
+    border-top: 3px solid transparent;
+    transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+    position: relative;
+  }
+
+  .scope-card:hover {
+    border-top-color: var(--gold);
+    transform: translateY(-4px);
+    box-shadow: 0 8px 32px rgba(27,58,45,0.12);
+  }
+
+  .scope-icon {
+    width: 44px; height: 44px;
+    background: var(--gold-pale);
+    border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px;
+    margin-bottom: 1rem;
+  }
+
+  .scope-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+
+  .scope-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  /* ── SUBMISSION ── */
+  .submit-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 4rem;
+    align-items: start;
+  }
+
+  .info-block {
+    margin-bottom: 2rem;
+  }
+
+  .info-block h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.75rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 1px solid var(--border-gold);
+  }
+
+  .info-row {
+    display: flex; justify-content: space-between; align-items: baseline;
+    padding: 7px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 14px;
+  }
+
+  .info-row:last-child { border-bottom: none; }
+
+  .info-row-label { color: var(--text-muted); font-weight: 400; }
+  .info-row-value { color: var(--text-dark); font-weight: 700; }
+
+  .fee-box {
+    background: var(--forest);
+    border-radius: 8px;
+    padding: 2rem;
+    margin-top: 2rem;
+    border-top: 3px solid var(--gold);
+  }
+
+  .fee-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 1.25rem;
+  }
+
+  .fee-row {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid rgba(255,255,255,0.08);
+    font-size: 14px;
+  }
+
+  .fee-row:last-child { border-bottom: none; }
+  .fee-row-label { color: rgba(255,255,255,0.65); }
+  .fee-row-value { color: var(--gold); font-weight: 700; font-size: 16px; }
+
+  .bank-info {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    background: rgba(255,255,255,0.06);
+    border-radius: 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    line-height: 1.8;
+  }
+
+  .bank-info strong { color: rgba(255,255,255,0.8); }
+
+  /* ── EDITORIAL ── */
+  .editorial-section { background: var(--forest); }
+
+  .editorial-section .section-heading { color: #fff; }
+  .editorial-section .section-label { color: var(--gold-light); }
+  .editorial-section .section-lead { color: var(--sage-light); }
+
+  .policy-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .policy-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 1.75rem;
+    border-left: 3px solid var(--gold);
+  }
+
+  .policy-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--gold-light);
+    margin-bottom: 0.6rem;
+  }
+
+  .policy-card p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.55);
+    line-height: 1.7;
+  }
+
+  /* ── INDEXING ── */
+  .indexing-row {
+    display: flex; align-items: center; justify-content: center;
+    gap: 2.5rem; flex-wrap: wrap;
+    margin-top: 3rem;
+  }
+
+  .index-pill {
+    display: flex; align-items: center; gap: 10px;
+    background: var(--cream);
+    border: 1px solid var(--border-gold);
+    border-radius: 30px;
+    padding: 10px 22px;
+    font-size: 14px; font-weight: 700;
+    color: var(--forest);
+    letter-spacing: 0.3px;
+  }
+
+  .index-pill-dot {
+    width: 8px; height: 8px;
+    background: var(--gold);
+    border-radius: 50%;
+  }
+
+  /* ── CONTACT ── */
+  .contact-section { background: var(--cream); }
+
+  .contact-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 2rem;
+    margin-top: 3rem;
+  }
+
+  .contact-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 2rem 1.5rem;
+    text-align: center;
+  }
+
+  .contact-icon {
+    width: 52px; height: 52px;
+    background: var(--forest);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 1rem;
+    font-size: 22px;
+  }
+
+  .contact-card h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px; font-weight: 600;
+    color: var(--forest);
+    margin-bottom: 0.5rem;
+  }
+
+  .contact-card a, .contact-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    text-decoration: none;
+    word-break: break-word;
+  }
+
+  .contact-card a:hover { color: var(--gold); }
+
+  /* ── FOOTER ── */
+  footer {
+    background: #0E1F16;
+    color: rgba(255,255,255,0.45);
+    padding: 3rem 2rem;
+    text-align: center;
+    border-top: 2px solid var(--gold);
+  }
+
+  .footer-brand {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px; font-weight: 700;
+    color: var(--gold);
+    margin-bottom: 0.25rem;
+  }
+
+  .footer-sub {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 2rem;
+    font-style: italic;
+  }
+
+  .footer-links {
+    display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap;
+    list-style: none;
+    margin-bottom: 2rem;
+  }
+
+  .footer-links a {
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+    text-transform: uppercase;
+    color: rgba(255,255,255,0.35);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover { color: var(--gold); }
+
+  .footer-copy {
+    font-size: 12px;
+    color: rgba(255,255,255,0.2);
+  }
+
+  .footer-tagline {
+    font-family: 'Source Serif 4', serif;
+    font-style: italic;
+    font-size: 16px;
+    color: rgba(255,255,255,0.35);
+    margin-bottom: 1.5rem;
+  }
+
+  /* ── DIVIDER ── */
+  .section-divider {
+    display: flex; align-items: center; gap: 1.5rem;
+    margin-bottom: 3rem;
+  }
+
+  .section-divider-line {
+    flex: 1;
+    height: 1px;
+    background: var(--border-gold);
+  }
+
+  .section-divider-ornament {
+    font-size: 18px; color: var(--gold);
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 900px) {
+    nav { padding: 0 1.5rem; }
+    .nav-links { display: none; }
+    .about-grid, .submit-grid, .scope-grid { grid-template-columns: 1fr; }
+    .scope-grid { grid-template-columns: 1fr 1fr; }
+    .policy-grid { grid-template-columns: 1fr; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .hero-inner { padding: 4rem 1.5rem 8rem; }
+  }
+
+  @media (max-width: 600px) {
+    .scope-grid, .stats-cluster { grid-template-columns: 1fr; }
+    .trust-bar { padding: 1rem; gap: 1rem; }
+    section { padding: 4rem 0; }
+  }
+
+  /* ── ANNOUNCE BANNER ── */
+  .announce {
+    background: var(--gold);
+    padding: 9px 2rem;
+    text-align: center;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--forest);
+    letter-spacing: 0.3px;
+  }
+
+  .announce a { color: var(--forest); text-decoration: underline; }
+
+  /* offset fixed nav */
+  .scroll-target { scroll-margin-top: 80px; }
+</style>
+</head>
+<body>
+
+<!-- Announcement -->
+<div class="announce" style="position:fixed;top:0;left:0;right:0;z-index:200;">
+  📢 SAJARI Vol. 1 | No. 1 (January – June 2026) — Now Accepting Manuscripts &nbsp;·&nbsp; <a href="#submit">Submit Your Work</a>
+</div>
+
+<!-- Nav -->
+<nav style="top:36px;">
+  <a href="#" class="nav-brand">
+    <div class="nav-logo-mark">SA</div>
+    <span class="nav-title">SAJARI</span>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#submit">Submit</a></li>
+    <li><a href="#editorial">Editorial</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#submit" class="nav-cta btn">Submit Now</a></li>
+  </ul>
+</nav>
+
+<!-- Hero -->
+<div class="hero" style="padding-top:100px;">
+  <div class="hero-pattern"></div>
+  <div class="hero-inner">
+    <div class="hero-badge">
+      <div class="hero-badge-dot"></div>
+      Open Access · Vol. 1 No. 1 · ISSN 3121-6471
+    </div>
+    <div class="hero-wordmark">SAJ<span>A</span>RI</div>
+    <div class="hero-subtitle">Sahelian Journal of Agricultural Research and Innovation</div>
+    <div class="hero-meta">
+      <span class="hero-meta-pill">Double-Blind Peer Review</span>
+      <span class="hero-meta-pill">COPE Compliant</span>
+      <span class="hero-meta-pill">Crossref DOI</span>
+      <span class="hero-meta-pill">CC BY 4.0</span>
+    </div>
+    <div class="hero-actions">
+      <a href="#submit" class="btn btn-primary">Submit Manuscript</a>
+      <a href="#about" class="btn btn-outline">Learn More</a>
+    </div>
+  </div>
+  <div class="hero-arc"></div>
+</div>
+
+<!-- Trust Bar -->
+<div class="trust-bar">
+  <div class="trust-item"><div class="trust-dot"></div> Google Scholar</div>
+  <div class="trust-item"><div class="trust-dot"></div> AJOL</div>
+  <div class="trust-item"><div class="trust-dot"></div> DOAJ</div>
+  <div class="trust-item"><div class="trust-dot"></div> Crossref</div>
+  <div class="trust-item"><div class="trust-dot"></div> Turnitin / iThenticate Screened</div>
+  <div class="trust-item"><div class="trust-dot"></div> Faculty of Agriculture, KIU Maiduguri</div>
+</div>
+
+<!-- About -->
+<section id="about" class="scroll-target">
+  <div class="container">
+    <div class="about-grid">
+      <div>
+        <p class="section-label">About the Journal</p>
+        <h2 class="section-heading">Advancing Agriculture.<br>Sustaining the Sahel.</h2>
+        <div class="section-divider">
+          <div class="section-divider-line"></div>
+          <div class="section-divider-ornament">✦</div>
+          <div class="section-divider-line"></div>
+        </div>
+        <p class="section-lead" style="margin-bottom:1.25rem;">
+          SAJARI is a peer-reviewed, fully open-access biannual journal dedicated to advancing agricultural research, innovation, and sustainable development across the Sahelian and sub-Sahelian regions — and comparable agro-ecological zones globally.
+        </p>
+        <p style="font-size:15px; color:var(--text-muted); line-height:1.8; margin-bottom:1.25rem;">
+          Published by SAJARI Publications at the Faculty of Agriculture, Kashim Ibrahim University, Maiduguri, Nigeria, the journal serves as a rigorous, open-access platform for scientific inquiry addressing the food security, climate resilience, and rural development challenges unique to arid and semi-arid Africa.
+        </p>
+        <p style="font-size:14px; font-style:italic; color:var(--gold); font-family:'Source Serif 4',serif; border-left: 3px solid var(--gold); padding-left: 1rem;">
+          "A globally recognised, Africa-centred agricultural research journal that bridges the gap between scientific discovery and practical application."
+        </p>
+      </div>
+      <div class="stats-cluster">
+        <div class="stat-card">
+          <div class="stat-number">2</div>
+          <div class="stat-label">Issues per year</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-number">9+</div>
+          <div class="stat-label">Subject Areas</div>
+        </div>
+        <div class="stat-card accent">
+          <div class="stat-number">≤20%</div>
+          <div class="stat-label">Plagiarism threshold</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">Free</div>
+          <div class="stat-label">Open Access – CC BY 4.0</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Scope -->
+<section id="scope" class="scope-section scroll-target">
+  <div class="container">
+    <p class="section-label">Scope &amp; Coverage</p>
+    <h2 class="section-heading">What We Publish</h2>
+    <p class="section-lead">SAJARI welcomes high-quality original research across all disciplines of agricultural and natural resource science relevant to the Sahel and comparable regions.</p>
+    <div class="scope-grid">
+      <div class="scope-card">
+        <div class="scope-icon">🌾</div>
+        <h3>Crop Science &amp; Agronomy</h3>
+        <p>Variety trials, agronomic practices, crop physiology and production systems adapted for arid and semi-arid conditions.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">🐄</div>
+        <h3>Animal Science &amp; Livestock Production</h3>
+        <p>Indigenous breeds, nutrition, reproduction, health, and integrated livestock–crop systems in the Sahelian context.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">🧬</div>
+        <h3>Agricultural Biotechnology &amp; Genomics</h3>
+        <p>Molecular breeding, genomic selection, CRISPR applications, and emerging biotechnology tools for crop and livestock improvement.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">🌍</div>
+        <h3>Soil Science &amp; Land Management</h3>
+        <p>Soil health, fertility management, degradation, land use change, and restoration in dryland agricultural systems.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">📊</div>
+        <h3>Agricultural Economics &amp; Agribusiness</h3>
+        <p>Value chains, market analysis, smallholder economics, policy, and agricultural development finance.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">☀️</div>
+        <h3>Climate-Smart &amp; Sustainable Agriculture</h3>
+        <p>Adaptation and mitigation strategies, climate-resilient farming systems, and sustainability assessments in dryland environments.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">🫙</div>
+        <h3>Food Science &amp; Post-Harvest Technology</h3>
+        <p>Food safety, nutrition, processing, storage, and post-harvest loss reduction along food value chains.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">🌳</div>
+        <h3>Agroforestry &amp; Natural Resource Management</h3>
+        <p>Trees on farms, integrated natural resource management, biodiversity conservation and ecosystem services.</p>
+      </div>
+      <div class="scope-card">
+        <div class="scope-icon">📡</div>
+        <h3>Agricultural Extension &amp; Innovation Systems</h3>
+        <p>Extension methodology, technology adoption, farmer field schools, and agricultural innovation ecosystems.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Submission -->
+<section id="submit" class="scroll-target">
+  <div class="container">
+    <p class="section-label">Author Guidelines</p>
+    <h2 class="section-heading">Submit Your Manuscript</h2>
+    <div class="submit-grid">
+      <div>
+        <div class="info-block">
+          <h3>Manuscript Types</h3>
+          <div class="info-row"><span class="info-row-label">Original Research Article</span><span class="info-row-value">4,000–8,000 words</span></div>
+          <div class="info-row"><span class="info-row-label">Review Article</span><span class="info-row-value">Up to 10,000 words</span></div>
+          <div class="info-row"><span class="info-row-label">Short Communication</span><span class="info-row-value">1,500–3,000 words</span></div>
+          <div class="info-row"><span class="info-row-label">Case Study</span><span class="info-row-value">2,000–4,000 words</span></div>
+          <div class="info-row"><span class="info-row-label">Technical Note</span><span class="info-row-value">1,000–2,500 words</span></div>
+        </div>
+        <div class="info-block">
+          <h3>Formatting Requirements</h3>
+          <div class="info-row"><span class="info-row-label">File Format</span><span class="info-row-value">Microsoft Word (.docx)</span></div>
+          <div class="info-row"><span class="info-row-label">Font</span><span class="info-row-value">Times New Roman 12pt</span></div>
+          <div class="info-row"><span class="info-row-label">Spacing</span><span class="info-row-value">Double-spaced</span></div>
+          <div class="info-row"><span class="info-row-label">Abstract</span><span class="info-row-value">200–250 words (structured)</span></div>
+          <div class="info-row"><span class="info-row-label">Keywords</span><span class="info-row-value">3–6, alphabetical order</span></div>
+          <div class="info-row"><span class="info-row-label">Referencing Style</span><span class="info-row-value">APA 7th Edition</span></div>
+          <div class="info-row"><span class="info-row-label">Plagiarism Limit</span><span class="info-row-value">≤ 20% (Turnitin/iThenticate)</span></div>
+        </div>
+        <a href="mailto:sajarijournal@gmail.com?subject=Manuscript Submission" class="btn btn-dark" style="margin-top:0.5rem;">
+          Submit via Email →
+        </a>
+      </div>
+      <div>
+        <div class="fee-box">
+          <h3>Article Processing Charges</h3>
+          <div class="fee-row">
+            <span class="fee-row-label">Submission Processing Fee</span>
+            <span class="fee-row-value">₦ 7,000</span>
+          </div>
+          <div class="fee-row">
+            <span class="fee-row-label">Publication Fee (on Acceptance)</span>
+            <span class="fee-row-value">₦ 30,000</span>
+          </div>
+          <div class="bank-info">
+            <strong>Bank:</strong> First Bank of Nigeria PLC<br>
+            <strong>Account Name:</strong> Sahelian Journal Agriculture Venture<br>
+            <strong>Account Number:</strong> 2048410478
+          </div>
+        </div>
+        <div class="info-block" style="margin-top:2rem;">
+          <h3>Publication Ethics</h3>
+          <div class="info-row"><span class="info-row-label">Peer Review</span><span class="info-row-value">Double-blind</span></div>
+          <div class="info-row"><span class="info-row-label">Reviewers per manuscript</span><span class="info-row-value">Minimum 2</span></div>
+          <div class="info-row"><span class="info-row-label">Ethics Compliance</span><span class="info-row-value">COPE Guidelines</span></div>
+          <div class="info-row"><span class="info-row-label">Copyright</span><span class="info-row-value">Authors retain (CC BY 4.0)</span></div>
+          <div class="info-row"><span class="info-row-label">Frequency</span><span class="info-row-value">Biannual (Jan–Jun / Jul–Dec)</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Editorial Policy -->
+<section id="editorial" class="editorial-section scroll-target">
+  <div class="container">
+    <p class="section-label">Editorial Standards</p>
+    <h2 class="section-heading">Our Editorial Commitment</h2>
+    <p class="section-lead">SAJARI upholds the highest standards of scientific integrity, transparency, and ethical publishing practice across every stage of the publication process.</p>
+    <div class="policy-grid">
+      <div class="policy-card">
+        <h3>Double-Blind Peer Review</h3>
+        <p>Every submitted manuscript undergoes rigorous independent review by at least two subject-matter experts. Author and reviewer identities remain confidential throughout the process.</p>
+      </div>
+      <div class="policy-card">
+        <h3>COPE Compliance</h3>
+        <p>SAJARI operates in full accordance with the Committee on Publication Ethics (COPE) guidelines on authorship, conflicts of interest, data integrity, and editorial decision-making.</p>
+      </div>
+      <div class="policy-card">
+        <h3>Open Access Policy</h3>
+        <p>All published articles are immediately and permanently available online without subscription barriers, licensed under Creative Commons CC BY 4.0. Authors retain full copyright.</p>
+      </div>
+      <div class="policy-card">
+        <h3>Plagiarism Screening</h3>
+        <p>All submissions are screened using Turnitin/iThenticate before peer review. Manuscripts with similarity scores exceeding 20% are returned to authors for revision before proceeding.</p>
+      </div>
+      <div class="policy-card">
+        <h3>Originality Requirement</h3>
+        <p>Manuscripts must be original, unpublished, and not under consideration by any other journal at the time of submission. Duplicate submission constitutes a violation of editorial policy.</p>
+      </div>
+      <div class="policy-card">
+        <h3>DOI Assignment</h3>
+        <p>Every accepted article receives a permanent Digital Object Identifier (DOI) through Crossref, ensuring long-term discoverability and citable attribution of published research.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Indexing -->
+<section>
+  <div class="container" style="text-align:center;">
+    <p class="section-label" style="text-align:center;">Discoverability</p>
+    <h2 class="section-heading" style="text-align:center;">Indexed &amp; Registered With</h2>
+    <p style="font-size:15px; color:var(--text-muted); max-width:480px; margin:0 auto 0.5rem;">Published research in SAJARI is indexed across leading international agricultural and open-access databases.</p>
+    <div class="indexing-row">
+      <div class="index-pill"><div class="index-pill-dot"></div> Google Scholar</div>
+      <div class="index-pill"><div class="index-pill-dot"></div> African Journals Online (AJOL)</div>
+      <div class="index-pill"><div class="index-pill-dot"></div> DOAJ</div>
+      <div class="index-pill"><div class="index-pill-dot"></div> Crossref</div>
+    </div>
+  </div>
+</section>
+
+<!-- Contact -->
+<section id="contact" class="contact-section scroll-target">
+  <div class="container">
+    <p class="section-label">Get in Touch</p>
+    <h2 class="section-heading">Contact &amp; Submission</h2>
+    <p class="section-lead">Reach the SAJARI editorial office for submissions, queries, reviewer invitations, or institutional correspondence.</p>
+    <div class="contact-grid">
+      <div class="contact-card">
+        <div class="contact-icon">✉️</div>
+        <h3>Email</h3>
+        <a href="mailto:sajarijournal@gmail.com">sajarijournal@gmail.com</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">📞</div>
+        <h3>Phone</h3>
+        <a href="tel:+2348033413930">+234 803 341 3930</a>
+      </div>
+      <div class="contact-card">
+        <div class="contact-icon">🌐</div>
+        <h3>Website</h3>
+        <a href="https://www.sajarijournal.org" target="_blank" rel="noopener">www.sajarijournal.org</a>
+      </div>
+    </div>
+    <div style="margin-top:2rem; background:var(--white); border:1px solid var(--border); border-radius:8px; padding:1.75rem; border-left:4px solid var(--forest);">
+      <p style="font-size:14px; color:var(--text-muted); line-height:1.8;">
+        <strong style="color:var(--forest);">Postal Address:</strong><br>
+        SAJARI Publications, Faculty of Agriculture,<br>
+        Kashim Ibrahim University, P.M.B. 1122,<br>
+        Maiduguri, Borno State, Nigeria
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">SAJARI</div>
+  <div class="footer-sub">Sahelian Journal of Agricultural Research and Innovation</div>
+  <div class="footer-tagline">Advancing Agriculture · Sustaining the Sahel</div>
+  <ul class="footer-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#scope">Scope</a></li>
+    <li><a href="#submit">Submit</a></li>
+    <li><a href="#editorial">Editorial Policy</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <p class="footer-copy">
+    ISSN 3121-6471 · Published by SAJARI Publications · Faculty of Agriculture, Kashim Ibrahim University, Maiduguri, Nigeria<br>
+    © 2026 SAJARI. Open Access — CC BY 4.0. Authors retain copyright.
+  </p>
+</footer>
+
+<script>
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (target) {
+        e.preventDefault();
+        target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  const nav = document.querySelector('nav');
+  const announce = document.querySelector('.announce');
+  window.addEventListener('scroll', () => {
+    if (window.scrollY > 100) {
+      nav.style.boxShadow = '0 4px 24px rgba(0,0,0,0.3)';
+    } else {
+      nav.style.boxShadow = 'none';
+    }
+  });
+
+  const cards = document.querySelectorAll('.scope-card, .policy-card, .stat-card');
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach((entry, i) => {
+      if (entry.isIntersecting) {
+        entry.target.style.transition = `opacity 0.5s ${i * 0.05}s ease, transform 0.5s ${i * 0.05}s ease`;
+        entry.target.style.opacity = '1';
+        entry.target.style.transform = 'translateY(0)';
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  cards.forEach(card => {
+    card.style.opacity = '0';
+    card.style.transform = 'translateY(20px)';
+    observer.observe(card);
+  });
+</script>
+</body>
+</html>
